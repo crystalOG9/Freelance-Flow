@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860" role="img" aria-label="FreelanceFlow Database Schema Entity Relationship Diagram">
+  <defs>
+    <style>
+      .bg { fill: #F4F5F7; }
+      .panel { fill: #FFFFFF; stroke: #D5D9E2; stroke-width: 1.6; }
+      .header { fill: #292D35; }
+      .headerAccent { fill: #E05547; }
+      .title { font: 700 14.5px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; letter-spacing: 0.2px; }
+      .subtag { font: 600 10.5px 'Segoe UI', Arial, sans-serif; fill: #FFC1B8; }
+      .field { font: 400 12px 'Consolas', 'Courier New', monospace; fill: #292D35; }
+      .muted { fill: #5A6270; }
+      .pk { fill: #E05547; font-weight: 700; }
+      .fk { fill: #1D4ED8; font-weight: 700; }
+      .idx { fill: #15803D; font-weight: 700; }
+      .line { stroke: #5A6270; stroke-width: 1.9; fill: none; }
+      .lineDash { stroke: #1D4ED8; stroke-width: 1.7; stroke-dasharray: 5 4; fill: none; }
+      .relBadgeBg { fill: #FFFFFF; stroke: #D5D9E2; stroke-width: 1; }
+      .label { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #292D35; }
+      .heading { font: 800 24px 'Segoe UI', Arial, sans-serif; fill: #292D35; }
+      .sub { font: 400 13.5px 'Segoe UI', Arial, sans-serif; fill: #5A6270; }
+      .footer { font: 500 11.5px 'Segoe UI', Arial, sans-serif; fill: #5A6270; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#5A6270" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#1D4ED8" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1360" height="860" />
+
+  <!-- Top Header -->
+  <rect x="40" y="34" width="6" height="44" rx="3" fill="#FF786B" />
+  <text x="60" y="54" class="heading">FreelanceFlow — Relational Database Schema &amp; Relationships</text>
+  <text x="60" y="76" class="sub">SQLite (node:sqlite WAL mode, Foreign Keys ON) · 8 Normalized Tables · Minor-Unit Monetary Storage · Multi-Tenant owner_id Isolation</text>
+
+  <!-- ==================== TOP ROW (Y=110) ==================== -->
+
+  <!-- 1. USERS -->
+  <rect class="panel" x="40" y="112" width="280" height="206" rx="10" />
+  <path d="M 40 122 Q 40 112 50 112 L 310 112 Q 320 112 320 122 L 320 148 L 40 148 Z" class="header" />
+  <text x="56" y="135" class="title">users</text>
+  <text x="235" y="135" class="subtag">TENANT ROOT</text>
+  <text x="56" y="172" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="56" y="194" class="field"><tspan class="idx">UQ</tspan> email: TEXT NOT NULL</text>
+  <text x="56" y="216" class="field">password_hash: TEXT</text>
+  <text x="56" y="238" class="field">display_name: TEXT</text>
+  <text x="56" y="260" class="field">plan: 'FREE' | 'PRO'</text>
+  <text x="56" y="282" class="field muted">created_at: TEXT (UTC ISO)</text>
+  <text x="56" y="304" class="field idx">Scope root for all tenant queries</text>
+
+  <!-- 2. CLIENTS -->
+  <rect class="panel" x="372" y="112" width="295" height="218" rx="10" />
+  <path d="M 372 122 Q 372 112 382 112 L 657 112 Q 667 112 667 122 L 667 148 L 372 148 Z" class="header" />
+  <text x="388" y="135" class="title">clients</text>
+  <text x="572" y="135" class="subtag">MAX 2 ON FREE</text>
+  <text x="388" y="172" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="388" y="194" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id (CASCADE)</text>
+  <text x="388" y="216" class="field">name: TEXT NOT NULL</text>
+  <text x="388" y="238" class="field">hourly_rate_minor: INT (&gt;= 0)</text>
+  <text x="388" y="260" class="field">currency: TEXT ('USD', ...)</text>
+  <text x="388" y="282" class="field">contact: TEXT NOT NULL</text>
+  <text x="388" y="304" class="field idx">IDX (owner_id, id)</text>
+
+  <!-- 3. PROJECTS -->
+  <rect class="panel" x="720" y="112" width="295" height="228" rx="10" />
+  <path d="M 720 122 Q 720 112 730 112 L 1005 112 Q 1015 112 1015 122 L 1015 148 L 720 148 Z" class="header" />
+  <text x="736" y="135" class="title">projects</text>
+  <text x="915" y="135" class="subtag">BURN BUDGETS</text>
+  <text x="736" y="172" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="736" y="194" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id (CASCADE)</text>
+  <text x="736" y="216" class="field"><tspan class="fk">FK</tspan> client_id -&gt; clients.id (CASCADE)</text>
+  <text x="736" y="238" class="field">title: TEXT NOT NULL</text>
+  <text x="736" y="260" class="field">budget_minor: INT (&gt;= 0)</text>
+  <text x="736" y="282" class="field">currency: TEXT DEFAULT 'USD'</text>
+  <text x="736" y="304" class="field">status: 'ACTIVE' | 'COMPLETED'</text>
+  <text x="736" y="326" class="field idx">IDX (owner_id, client_id)</text>
+
+  <!-- 4. TASKS -->
+  <rect class="panel" x="1068" y="112" width="252" height="218" rx="10" />
+  <path d="M 1068 122 Q 1068 112 1078 112 L 1310 112 Q 1320 112 1320 122 L 1320 148 L 1068 148 Z" class="header" />
+  <text x="1084" y="135" class="title">tasks</text>
+  <text x="1224" y="135" class="subtag">DELIVERABLES</text>
+  <text x="1084" y="172" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="1084" y="194" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id</text>
+  <text x="1084" y="216" class="field"><tspan class="fk">FK</tspan> project_id -&gt; projects.id</text>
+  <text x="1084" y="238" class="field">title: TEXT NOT NULL</text>
+  <text x="1084" y="260" class="field">due_date: TEXT (YYYY-MM-DD)</text>
+  <text x="1084" y="282" class="field">status: 'PENDING' | 'DONE'</text>
+  <text x="1084" y="304" class="field idx">IDX (owner_id, status, due)</text>
+
+  <!-- ==================== BOTTOM ROW (Y=420) ==================== -->
+
+  <!-- 5. TIME_LOGS -->
+  <rect class="panel" x="40" y="425" width="320" height="292" rx="10" />
+  <path d="M 40 435 Q 40 425 50 425 L 350 425 Q 360 425 360 435 L 360 461 L 40 461 Z" class="header" />
+  <text x="56" y="448" class="title">time_logs</text>
+  <text x="234" y="448" class="subtag">STOPWATCH &amp; RATE</text>
+  <text x="56" y="485" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="56" y="507" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id (CASCADE)</text>
+  <text x="56" y="529" class="field"><tspan class="fk">FK</tspan> project_id -&gt; projects.id (CASCADE)</text>
+  <text x="56" y="551" class="field"><tspan class="fk">FK</tspan> invoice_id -&gt; invoices.id (SET NULL)</text>
+  <text x="56" y="573" class="field">started_at: TEXT (ISO-8601)</text>
+  <text x="56" y="595" class="field">ended_at: TEXT NULL (=active)</text>
+  <text x="56" y="617" class="field">duration_seconds: INT (&gt;= 0)</text>
+  <text x="56" y="639" class="field">hourly_rate_minor: INT (snapshot)</text>
+  <text x="56" y="661" class="field">currency: TEXT, description: TEXT</text>
+  <text x="56" y="683" class="field idx">IDX (owner_id, invoice_id)</text>
+  <text x="56" y="703" class="field idx">IDX (owner_id, ended_at)</text>
+
+  <!-- 6. INVOICES -->
+  <rect class="panel" x="415" y="425" width="335" height="352" rx="10" />
+  <path d="M 415 435 Q 415 425 425 425 L 740 425 Q 750 425 750 435 L 750 461 L 415 461 Z" class="header" />
+  <text x="431" y="448" class="title">invoices</text>
+  <text x="615" y="448" class="subtag">ATOMIC LEDGER</text>
+  <text x="431" y="485" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="431" y="507" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id (CASCADE)</text>
+  <text x="431" y="529" class="field"><tspan class="fk">FK</tspan> client_id -&gt; clients.id (RESTRICT)</text>
+  <text x="431" y="551" class="field"><tspan class="idx">UQ</tspan> (owner_id, invoice_number)</text>
+  <text x="431" y="573" class="field"><tspan class="idx">UQ</tspan> (owner_id, idempotency_key)</text>
+  <text x="431" y="595" class="field">subtotal_minor, discount_minor: INT</text>
+  <text x="431" y="617" class="field">tax_rate_bps, tax_amount_minor</text>
+  <text x="431" y="639" class="field">total_amount_minor, paid_amount_minor</text>
+  <text x="431" y="661" class="field">status: DRAFT|ISSUED|PARTIAL|PAID|VOID</text>
+  <text x="431" y="683" class="field">issue_date, due_date, date_range</text>
+  <text x="431" y="705" class="field">seller_name, seller_business, email</text>
+  <text x="431" y="727" class="field">client_name, client_contact (frozen)</text>
+  <text x="431" y="749" class="field">notes, payment_instructions</text>
+  <text x="431" y="768" class="field idx">IDX (owner_id, status), (issue_date)</text>
+
+  <!-- 7. INVOICE_ITEMS -->
+  <rect class="panel" x="808" y="425" width="262" height="252" rx="10" />
+  <path d="M 808 435 Q 808 425 818 425 L 1060 425 Q 1070 425 1070 435 L 1070 461 L 808 461 Z" class="header" />
+  <text x="824" y="448" class="title">invoice_items</text>
+  <text x="975" y="448" class="subtag">SNAPSHOT LINE</text>
+  <text x="824" y="485" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="824" y="507" class="field"><tspan class="fk">FK</tspan> invoice_id -&gt; invoices.id</text>
+  <text x="824" y="529" class="field"><tspan class="fk">FK</tspan> time_log_id -&gt; time_logs.id</text>
+  <text x="824" y="551" class="field">project_title: TEXT</text>
+  <text x="824" y="573" class="field">work_date: TEXT</text>
+  <text x="824" y="595" class="field">description: TEXT NOT NULL</text>
+  <text x="824" y="617" class="field">duration_seconds: INT</text>
+  <text x="824" y="639" class="field">hourly_rate_minor: INT</text>
+  <text x="824" y="661" class="field">amount_minor: INT (BigInt)</text>
+
+  <!-- 8. INVOICE_AUDIT_LOGS -->
+  <rect class="panel" x="1098" y="425" width="222" height="252" rx="10" />
+  <path d="M 1098 435 Q 1098 425 1108 425 L 1310 425 Q 1320 425 1320 435 L 1320 461 L 1098 461 Z" class="header" />
+  <text x="1114" y="448" class="title">invoice_audit_logs</text>
+  <text x="1114" y="485" class="field"><tspan class="pk">PK</tspan> id: TEXT</text>
+  <text x="1114" y="507" class="field"><tspan class="fk">FK</tspan> invoice_id -&gt; invoices.id</text>
+  <text x="1114" y="529" class="field"><tspan class="fk">FK</tspan> owner_id -&gt; users.id</text>
+  <text x="1114" y="551" class="field">action: TEXT NOT NULL</text>
+  <text x="1114" y="573" class="field">previous_status: TEXT</text>
+  <text x="1114" y="595" class="field">new_status: TEXT</text>
+  <text x="1114" y="617" class="field">paid_amount_minor: INT</text>
+  <text x="1114" y="639" class="field">note, created_at: TEXT</text>
+  <text x="1114" y="661" class="field idx">IDX (invoice_id, created_at)</text>
+
+  <!-- ==================== CONNECTORS ==================== -->
+
+  <!-- users -> clients (1:N) -->
+  <path class="line" d="M 320 215 L 372 215" marker-end="url(#arrow)" />
+  <text x="331" y="206" class="label">1 : N</text>
+
+  <!-- clients -> projects (1:N) -->
+  <path class="line" d="M 667 215 L 720 215" marker-end="url(#arrow)" />
+  <text x="680" y="206" class="label">1 : N</text>
+
+  <!-- projects -> tasks (1:N) -->
+  <path class="line" d="M 1015 215 L 1068 215" marker-end="url(#arrow)" />
+  <text x="1028" y="206" class="label">1 : N</text>
+
+  <!-- projects -> time_logs (1:N) routed cleanly between rows -->
+  <path class="line" d="M 868 340 L 868 378 L 200 378 L 200 425" marker-end="url(#arrow)" />
+  <rect class="relBadgeBg" x="260" y="366" width="152" height="22" rx="4" />
+  <text x="270" y="381" class="label">projects -&gt; time_logs (1:N)</text>
+
+  <!-- clients -> invoices (1:N RESTRICT) -->
+  <path class="line" d="M 520 330 L 520 425" marker-end="url(#arrow)" />
+  <text x="530" y="405" class="label">1 : N (RESTRICT)</text>
+
+  <!-- invoices -> time_logs (1:N atomic lock) -->
+  <path class="lineDash" d="M 415 550 L 360 550" marker-end="url(#arrowBlue)" />
+  <text x="366" y="540" class="label">1:N Lock</text>
+
+  <!-- invoices -> invoice_items (1:N) -->
+  <path class="line" d="M 750 535 L 808 535" marker-end="url(#arrow)" />
+  <text x="764" y="525" class="label">1 : N</text>
+
+  <!-- invoices -> invoice_audit_logs (1:N routed above items/audit) -->
+  <path class="line" d="M 750 478 L 780 478 L 780 398 L 1208 398 L 1208 425" marker-end="url(#arrow)" />
+  <text x="935" y="391" class="label">invoices -> invoice_audit_logs (1 : N Audit Trail)</text>
+
+  <!-- time_logs -> invoice_items (1:1 optional trace) -->
+  <path class="lineDash" d="M 200 717 L 200 798 L 938 798 L 938 677" marker-end="url(#arrowBlue)" />
+  <text x="520" y="814" class="label">Traceable time_log_id FK (ON DELETE SET NULL keeps frozen line history)</text>
+
+  <!-- Footer legend -->
+  <text x="40" y="842" class="footer">Legend:  PK = Primary Key   |   FK = Enforced Foreign Key (PRAGMA foreign_keys = ON)   |   UQ = Unique Constraint   |   Solid Line = Ownership/Parent-Child   |   Dashed Line = Billing Lock &amp; Line Trace</text>
+</svg>

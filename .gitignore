@@ -1,0 +1,40 @@
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dependencies & Build Outputs
+node_modules/
+**/node_modules/
+client/dist/
+**/dist/
+coverage/
+**/coverage/
+
+# Database & Runtime Artifacts
+*.db
+*.db-shm
+*.db-wal
+server/temp/
+exports/
+*.log
+
+# Certificates & Keys
+*.pem
+*.key
+
+# Tooling & Local IDE State
+.agent/
+.agents/
+.hallmark/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Submission Packages & Generated Root Exports (docs/* deliverables remain tracked)
+FreelanceFlow_Submission/
+*.zip
+/*.pdf
+/*.html

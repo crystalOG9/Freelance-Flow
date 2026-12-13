@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice {{invoiceNumber}} — FreelanceFlow</title>
+  <style>
+    :root {
+      --ff-stone: #F4F5F7;
+      --ff-surface: #FAFBFD;
+      --ff-border: #E2E5EB;
+      --ff-graphite: #292D35;
+      --ff-muted: #5A6270;
+      --ff-cobalt: #E05547;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #FFFFFF;
+      color: var(--ff-graphite);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .header {
+      background: var(--ff-stone);
+      border-bottom: 3px solid var(--ff-cobalt);
+      border-radius: 10px 10px 0 0;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--ff-graphite); }
+    .brand span { color: var(--ff-cobalt); }
+    .title { font-size: 26px; font-weight: 900; margin: 0; text-align: right; }
+    .inv-num { font-weight: 700; color: var(--ff-cobalt); text-align: right; margin-top: 2px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--ff-surface);
+      border: 1px solid var(--ff-border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ff-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th {
+      background: var(--ff-graphite);
+      color: var(--ff-stone);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ff-border);
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .summary {
+      margin-left: auto;
+      width: 280px;
+      background: var(--ff-stone);
+      border: 1px solid var(--ff-border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .summary-total {
+      border-top: 1px solid var(--ff-border);
+      margin-top: 8px;
+      padding-top: 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .summary-total .amount { color: var(--ff-cobalt); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="9" fill="#292D35" />
+        <rect x="9" y="9" width="22" height="6" rx="3" fill="#F4F5F7" />
+        <rect x="9" y="18" width="17" height="6" rx="3" fill="#FF786B" />
+        <rect x="9" y="27" width="10" height="5" rx="2.5" fill="#FFC1B8" />
+      </svg>
+      <div>
+        <div class="brand">Freelance<span>Flow</span></div>
+        <div>{{sellerBusiness}}</div>
+      </div>
+    </div>
+    <div>
+      <h1 class="title">INVOICE</h1>
+      <div class="inv-num">{{invoiceNumber}} ({{statusLabel}})</div>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-label">From (Freelancer)</div>
+      <strong>{{sellerName}}</strong>
+      <div>{{sellerEmail}}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Billed To (Client)</div>
+      <strong>{{clientName}}</strong>
+      <div>{{clientContact}}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Invoice Details</div>
+      <div>Issue Date: <strong>{{issueDate}}</strong></div>
+      <div>Due Date: <strong>{{dueDate}}</strong></div>
+      <div>Period: {{dateRange}}</div>
+    </div>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Project &amp; Description</th>
+        <th>Work Date</th>
+        <th class="num">Hours</th>
+        <th class="num">Rate</th>
+        <th class="num">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{lineItemRows}}
+    </tbody>
+  </table>
+
+  <aside class="summary">
+    <div class="summary-row"><span>Total Hours</span><strong>{{totalHours}}</strong></div>
+    <div class="summary-row"><span>Subtotal</span><strong>{{subtotal}}</strong></div>
+    <div class="summary-row"><span>Discount</span><strong>{{discount}}</strong></div>
+    <div class="summary-row"><span>{{taxLabel}}</span><strong>{{taxAmount}}</strong></div>
+    <div class="summary-row summary-total">
+      <span>Invoice Total</span>
+      <span class="amount">{{totalAmount}}</span>
+    </div>
+  </aside>
+</body>
+</html>

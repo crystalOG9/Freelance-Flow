@@ -1,0 +1,24 @@
+services:
+  # Single-origin Full-Stack Web Service (Express API + Built Vite React Frontend + SQLite)
+  - type: web
+    name: freelanceflow
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: ./freelanceflow.db
+      - key: SEED_EVALUATOR_ACCOUNTS
+        value: "true"
+      - key: ALLOW_DEMO_PLAN_SWITCH
+        value: "true"
+      - key: ALLOW_WORKSPACE_AUTO_LOGIN
+        value: "true"

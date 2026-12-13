@@ -1,0 +1,12 @@
+{
+  "name": "freelanceflow-project-management-tool-student-starter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test.cjs",
+    "validate:seed": "node validate-seed.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

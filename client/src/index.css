@@ -1,0 +1,445 @@
+/* Hallmark · checked: 2026-12-11 · genre: modern-minimal (inferred)
+ * mode: redesign · depth: full (LandingPage) · draw: 7e1581 · modes: light+dark
+ * floor: 0 FAIL · tokens: Cloud x Graphite x Coral x Dark Parity */
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   FreelanceFlow Design System — Cloud × Graphite × Coral × Soft Peach
+   - CLOUD      (60%) : #F4F5F7  Main application canvas
+   - GRAPHITE   (30%) : #292D35  Sidebar, primary ink, headings, dark surfaces
+   - CORAL      (10%) : #FF786B  Primary CTA fill, active indicator, highlights
+   - SOFT PEACH       : #FFC1B8  Supporting highlights & gentle subtle borders
+   - PURE WHITE       : #FFFFFF  Cards, inputs, secondary actions, modals
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  --ff-cloud: #F4F5F7;
+  --ff-cloud-muted: #EAECEF;
+  --ff-border: #E2E5EB;
+  --ff-border-strong: #CFD5DF;
+
+  --ff-white: #FFFFFF;
+  --ff-surface: #FFFFFF;
+  --ff-surface-subtle: #FAFBFD;
+  --ff-ink-white: #FFFFFF;
+
+  --ff-graphite: #292D35;
+  --ff-graphite-deep: #1E2128;
+  --ff-graphite-elevated: #343944;
+  --ff-graphite-muted: #5A6270;
+  --ff-graphite-subtle: #78808F;
+  --ff-pro-avatar-bg: #292D35;
+  --ff-pro-avatar-fg: #FFFFFF;
+  --ff-pro-ring-trail-start: rgba(255, 120, 107, 0.22);
+  --ff-pro-ring-trail-mid: rgba(41, 45, 53, 0.16);
+  --ff-pro-ring-trail-end: rgba(255, 120, 107, 0.34);
+  --ff-pro-ring-glint: var(--ff-ink-white);
+  --ff-overlay: rgba(25, 27, 32, 0.48);
+
+  --ff-coral: #FF786B;
+  --ff-coral-hover: #F26658;
+  --ff-coral-active: #E05547;
+  --ff-coral-ink: #1E2128;
+  --ff-coral-text: #C84539;
+  --ff-coral-tint: #FFF1EF;
+  --ff-coral-soft-14: rgba(255, 120, 107, 0.14);
+  --ff-coral-soft-18: rgba(255, 120, 107, 0.18);
+  --ff-peach: #FFC1B8;
+  --ff-peach-border: #FAD5CF;
+  --ff-sidebar-bg: #292D35;
+  --ff-sidebar-elevated: #343944;
+  --ff-sidebar-border: #3A3F4B;
+  --ff-sidebar-text: #F4F5F7;
+  --ff-swatch-light: #F4F5F7;
+  --ff-swatch-dark: #191B20;
+  --ff-chart-invoiced: #292D35;
+  --ff-chart-paid: #10B981;
+  --ff-chart-outstanding: #FF786B;
+  --ff-btn-border: rgba(41, 45, 53, 0.08);
+
+  /* Backward-compatible semantic aliases mapping cleanly across legacy modules */
+  --ff-stone: var(--ff-cloud);
+  --ff-stone-muted: var(--ff-cloud-muted);
+  --ff-stone-border: var(--ff-border);
+  --ff-surface-pure: var(--ff-white);
+  --ff-cobalt: var(--ff-coral-text);
+  --ff-cobalt-hover: var(--ff-coral-active);
+  --ff-cobalt-active: #B23A2E;
+  --ff-cobalt-light: var(--ff-coral);
+  --ff-cobalt-tint: var(--ff-coral-tint);
+  --ff-cobalt-border: var(--ff-peach-border);
+
+  --ff-shadow-xs: 0 1px 2px rgba(41, 45, 53, 0.04);
+  --ff-shadow-sm: 0 1px 2px rgba(30, 33, 40, 0.03);
+  --ff-shadow-btn: 0 1px 2px rgba(30, 33, 40, 0.08);
+  --ff-shadow-btn-dark: 0 1px 2px rgba(30, 33, 40, 0.12);
+  --ff-shadow-card: 0 1px 3px rgba(41, 45, 53, 0.04), 0 4px 12px -4px rgba(41, 45, 53, 0.05);
+  --ff-shadow-card-hover: 0 4px 14px -4px rgba(41, 45, 53, 0.08), 0 1px 3px rgba(41, 45, 53, 0.05);
+  --ff-shadow-popover: 0 18px 42px rgba(30, 33, 40, 0.16);
+  --ff-shadow-toast: 0 10px 28px rgba(30, 33, 40, 0.12);
+  --ff-shadow-sidebar: 14px 0 38px rgba(25, 27, 32, 0.22);
+  --ff-shadow-dock: 0 -4px 18px rgba(30, 33, 40, 0.06);
+  --ff-shadow-frame: 0 24px 60px rgba(30, 33, 40, 0.1);
+  --ff-shadow-doc: 0 2px 10px rgba(30, 33, 40, 0.04);
+  --ff-shadow-modal: 0 20px 50px -12px rgba(25, 27, 32, 0.22), 0 0 0 1px rgba(41, 45, 53, 0.06);
+  --ff-shadow-dialog: 0 24px 48px rgba(25, 27, 32, 0.18);
+  --ff-shadow-drawer: 0 24px 60px rgba(25, 27, 32, 0.22);
+  --ff-shadow-auth: 0 8px 30px rgba(30, 33, 40, 0.06);
+  --ff-shadow-dark-card: 0 14px 34px rgba(30, 33, 40, 0.16);
+  --ff-shadow-coral: 0 6px 18px -6px rgba(255, 120, 107, 0.48);
+  --ff-pro-avatar-shadow: 0 2px 8px -1px rgba(255, 120, 107, 0.28);
+  --ff-pro-avatar-shadow-hover: 0 4px 12px -1px rgba(255, 120, 107, 0.45);
+  --ff-focus-ring: rgba(255, 120, 107, 0.26);
+
+  /* Crisp Semantic Status Palette */
+  --ff-success: #16794C;
+  --ff-success-bg: #ECFDF3;
+  --ff-success-border: #B7EBD0;
+
+  --ff-warning: #A15C07;
+  --ff-warning-bg: #FFFBEB;
+  --ff-warning-border: #FDE293;
+
+  --ff-danger: #C93B3B;
+  --ff-danger-bg: #FEF2F2;
+  --ff-danger-border: #FECACA;
+
+  --ff-info: #0369A1;
+  --ff-info-bg: #F0F9FF;
+  --ff-info-border: #BAE6FD;
+  --ff-shimmer-glint: rgba(255, 255, 255, 0.62);
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ff-graphite);
+  background-color: var(--ff-cloud);
+}
+
+/* Future-ready complementary dark theme variables */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ff-cloud: #191B20;
+  --ff-cloud-muted: #22252C;
+  --ff-border: #323741;
+  --ff-border-strong: #424854;
+  --ff-white: #292D35;
+  --ff-surface: #292D35;
+  --ff-surface-subtle: #22252C;
+  --ff-graphite: #F4F5F7;
+  --ff-graphite-deep: #FFFFFF;
+  --ff-graphite-elevated: #323741;
+  --ff-graphite-muted: #B6BCC8;
+  --ff-graphite-subtle: #8B93A3;
+  --ff-pro-avatar-bg: #1E2128;
+  --ff-pro-avatar-fg: #FFFFFF;
+  --ff-pro-ring-trail-start: rgba(255, 120, 107, 0.3);
+  --ff-pro-ring-trail-mid: rgba(244, 245, 247, 0.22);
+  --ff-pro-ring-trail-end: rgba(255, 120, 107, 0.46);
+  --ff-pro-ring-glint: var(--ff-ink-white);
+  --ff-coral-text: #FF8C80;
+  --ff-coral-ink: #1E2128;
+  --ff-coral-tint: rgba(255, 120, 107, 0.14);
+  --ff-coral-soft-14: rgba(255, 120, 107, 0.14);
+  --ff-coral-soft-18: rgba(255, 120, 107, 0.18);
+  --ff-peach-border: rgba(255, 193, 184, 0.28);
+  --ff-sidebar-bg: #22252C;
+  --ff-sidebar-elevated: #2D313B;
+  --ff-sidebar-border: #343944;
+  --ff-chart-invoiced: #B6BCC8;
+  --ff-btn-border: rgba(255, 255, 255, 0.1);
+  --ff-shimmer-glint: rgba(255, 255, 255, 0.07);
+  --ff-shadow-card: none;
+  --ff-shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ff-shadow-frame: none;
+
+  --ff-success: #4ADE80;
+  --ff-success-bg: rgba(22, 163, 74, 0.16);
+  --ff-success-border: rgba(74, 222, 128, 0.28);
+
+  --ff-warning: #FBBF24;
+  --ff-warning-bg: rgba(217, 119, 6, 0.16);
+  --ff-warning-border: rgba(251, 191, 36, 0.28);
+
+  --ff-danger: #F87171;
+  --ff-danger-bg: rgba(220, 38, 38, 0.16);
+  --ff-danger-border: rgba(248, 113, 113, 0.28);
+
+  --ff-info: #38BDF8;
+  --ff-info-bg: rgba(14, 165, 233, 0.16);
+  --ff-info-border: rgba(56, 189, 248, 0.28);
+}
+
+::selection {
+  background-color: var(--ff-peach);
+  color: var(--ff-coral-ink);
+}
+
+input, textarea {
+  caret-color: var(--ff-coral-active);
+}
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cloud: #F4F5F7;
+  --color-graphite: #292D35;
+  --color-coral: #FF786B;
+  --color-peach: #FFC1B8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--ff-cloud);
+  color: var(--ff-graphite);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ff-card {
+  background-color: var(--ff-surface);
+  color: var(--ff-graphite);
+  border: 1px solid var(--ff-border);
+  box-shadow: var(--ff-shadow-card);
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ff-card-interactive:hover {
+  border-color: var(--ff-border-strong);
+  box-shadow: var(--ff-shadow-card-hover);
+}
+
+@keyframes ff-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ff-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ff-cloud-muted) 25%,
+    var(--ff-shimmer-glint) 50%,
+    var(--ff-cloud-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: ff-shimmer 1.6s linear infinite;
+}
+
+@keyframes ff-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ff-animate-in {
+  animation: ff-fade-in-up 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ff-loom-land {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ff-loom-bar {
+  0% {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  38% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+  54% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  76% {
+    opacity: 0.85;
+    transform: scaleX(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.ff-loom-tile {
+  animation: ff-loom-land 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ff-loom-bar-1 {
+  transform-origin: left center;
+  animation: ff-loom-bar 1650ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.ff-loom-bar-2 {
+  transform-origin: left center;
+  animation: ff-loom-bar 1650ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.ff-loom-bar-3 {
+  transform-origin: left center;
+  animation: ff-loom-bar 1650ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both;
+}
+
+.ff-loom-infinite .ff-loom-bar-1,
+.ff-loom-infinite .ff-loom-bar-2,
+.ff-loom-infinite .ff-loom-bar-3 {
+  animation-iteration-count: infinite;
+}
+
+.ff-input {
+  background-color: var(--ff-white);
+  border: 1px solid var(--ff-border);
+  color: var(--ff-graphite);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ff-input::placeholder {
+  color: var(--ff-graphite-subtle);
+}
+
+.ff-input:focus {
+  outline: none;
+  border-color: var(--ff-coral);
+  box-shadow: 0 0 0 3px var(--ff-focus-ring);
+}
+
+.ff-btn-primary {
+  background-color: var(--ff-coral);
+  color: var(--ff-coral-ink);
+  font-weight: 700;
+  border: 1px solid var(--ff-btn-border);
+  box-shadow: var(--ff-shadow-xs);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ff-btn-primary:hover:not(:disabled) {
+  background-color: var(--ff-coral-hover);
+  box-shadow: var(--ff-shadow-coral);
+}
+
+.ff-btn-primary:active:not(:disabled) {
+  background-color: var(--ff-coral-active);
+  transform: translateY(0.5px);
+}
+
+.ff-btn-secondary {
+  background-color: var(--ff-white);
+  color: var(--ff-graphite);
+  border: 1px solid var(--ff-border);
+  box-shadow: var(--ff-shadow-xs);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ff-btn-secondary:hover:not(:disabled) {
+  background-color: var(--ff-cloud);
+  border-color: var(--ff-border-strong);
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ff-coral);
+  outline-offset: 2px;
+}
+
+.ff-choice-card {
+  white-space: nowrap;
+}
+
+@keyframes ff-pro-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.ff-pro-avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(
+    from 135deg,
+    var(--ff-pro-ring-trail-start) 0deg,
+    var(--ff-pro-ring-trail-mid) 75deg,
+    var(--ff-pro-ring-trail-end) 145deg,
+    var(--ff-coral-active) 215deg,
+    var(--ff-coral) 268deg,
+    var(--ff-peach) 316deg,
+    var(--ff-pro-ring-glint) 338deg,
+    var(--ff-coral) 352deg,
+    var(--ff-pro-ring-trail-start) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(var(--ff-ink-white) 0 0) content-box,
+    linear-gradient(var(--ff-ink-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--ff-ink-white) 0 0) content-box,
+    linear-gradient(var(--ff-ink-white) 0 0);
+  mask-composite: exclude;
+  animation: ff-pro-ring-spin 3s linear infinite;
+  will-change: transform;
+  transition: filter 0.18s ease;
+}
+
+.group:hover .ff-pro-avatar-ring {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
